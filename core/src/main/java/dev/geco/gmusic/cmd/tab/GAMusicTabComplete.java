@@ -1,6 +1,7 @@
 package dev.geco.gmusic.cmd.tab;
 
 import dev.geco.gmusic.GMusicMain;
+import dev.geco.gmusic.object.GSong;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
@@ -25,11 +26,18 @@ public class GAMusicTabComplete implements TabCompleter {
 
         if(args.length == 1) {
             if(gMusicMain.getPermissionService().hasPermission(sender, "AMusic")) {
-
+                complete.add("jukebox");
+                complete.add("playsilent");
             }
             if(!args[args.length - 1].isEmpty()) {
                 for(String entry : complete) if(entry.toLowerCase().startsWith(args[args.length - 1].toLowerCase())) completeStarted.add(entry);
                 complete.clear();
+            }
+        } else if(args.length == 2) {
+            if (gMusicMain.getPermissionService().hasPermission(sender, "AMusic")) {
+                if (args[0].equalsIgnoreCase("playsilent")) {
+                    for (GSong song : gMusicMain.getSongService().getSongs()) complete.add(song.getId());
+                }
             }
         }
         return complete.isEmpty() ? completeStarted : complete;

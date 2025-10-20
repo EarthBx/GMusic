@@ -25,6 +25,8 @@ Messages:
   command-gmusic-paused-error: "[P]&c There is currently no paused song!"
   command-gmusic-pause: "[P]&a Song paused."
   command-gmusic-resume: "[P]&a Song resumed."
+  command-gamusic-jukebox: "[P]&a You've given yourself a &6jukebox"
+  command-gamusic-playsilent-use-error: "[P]&c /gamusic playsilent song"
   actionbar-play: "&aNow playing:&6 %SongTitle%"
   actionbar-playing: "&aNow playing:&6 %SongTitle%"
   actionbar-stop: "&aSong stopped"
